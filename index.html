@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WhatsApp</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #0f0f0f;
+        color: white;
+      }
+
+      .container {
+        display: flex;
+        max-width: 1100px;
+        margin: auto;
+        height: 100vh;
+      }
+
+      .box1 {
+        width: 35%;
+        background: #161616;
+        padding: 15px;
+        position: relative;
+        height: 850px;
+      }
+
+      .box2 {
+        width: 65%;
+        background: #0b141a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .menu {
+        width: 22px;
+        cursor: pointer;
+      }
+
+      .menu-nav {
+        position: absolute;
+        top: 55px;
+        right: 15px;
+        background: #1f1f1f;
+        border-radius: 10px;
+        padding: 10px 0;
+        display: none;
+        flex-direction: column;
+        width: 220px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        z-index: 10;
+      }
+
+      .menu-nav.active {
+        display: flex;
+      }
+
+      .menu-nav p {
+        margin: 0;
+        padding: 12px 18px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .menu-nav p:hover {
+        background: #2a2a2a;
+      }
+
+      .search {
+        margin: 15px 0;
+      }
+
+      .search input {
+        width: 100%;
+        padding: 10px 15px;
+        border-radius: 20px;
+        border: none;
+        background: #2a2a2a;
+        color: white;
+        outline: none;
+      }
+
+      .filters {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .filter {
+        padding: 6px 12px;
+        border-radius: 15px;
+        font-size: 13px;
+        border: 1px solid #333;
+        cursor: pointer;
+        background: #000;
+      }
+
+      .filter.active {
+        background: #00a884;
+        border-color: #00a884;
+      }
+
+      .chat {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .chat:hover {
+        background: #1f1f1f;
+      }
+
+      .chat img {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .chat-info {
+        flex: 1;
+      }
+
+      .chat-info p {
+        margin: 0;
+      }
+
+      .chat-name {
+        font-weight: bold;
+      }
+
+      .chat-msg {
+        font-size: 13px;
+        opacity: 0.7;
+      }
+
+      .chat-time {
+        font-size: 12px;
+        opacity: 0.6;
+      }
+
+      @media (max-width: 900px) {
+        .container {
+          flex-direction: column;
+        }
+
+        .box1,
+        .box2 {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="box1">
+        <div class="header">
+          <h2>WhatsApp</h2>
+          <img class="menu" src="menu-dots-vertical.png" />
+        </div>
+
+        <nav class="menu-nav">
+          <p>Новая группа</p>
+          <p>Избранные сообщения</p>
+          <p>Выбрать чаты</p>
+          <p>Пометить все как прочитанное</p>
+          <p>Блокировка приложения</p>
+          <p>Выйти</p>
+        </nav>
+
+        <div class="search">
+          <input type="text" placeholder="Поиск или новый чат" />
+        </div>
+
+        <div class="filters">
+          <div class="filter active">Все</div>
+          <div class="filter">Непрочитанное</div>
+          <div class="filter">Избранное</div>
+          <div class="filter">Группы</div>
+        </div>
+
+        <div class="chat">
+          <img src="adam.jpg" />
+          <div class="chat-info">
+            <p class="chat-name">Shugla 🤍</p>
+            <p class="chat-msg">Келе жатырмын</p>
+          </div>
+          <div class="chat-time">19:01</div>
+        </div>
+
+        <div class="chat">
+          <img src="adam.jpg" />
+          <div class="chat-info">
+            <p class="chat-name">Dilya birthday</p>
+            <p class="chat-msg">Жасаймын дейді ма?</p>
+          </div>
+          <div class="chat-time">13:39</div>
+        </div>
+
+        <div class="chat">
+          <img src="e389b06d-7820-4929-9e46-7b944c988f1a.jpg" />
+          <div class="chat-info">
+            <p class="chat-name">Туыскандар</p>
+            <p class="chat-msg">Жанындағы арық қой...</p>
+          </div>
+          <div class="chat-time">Вчера</div>
+        </div>
+      </div>
+
+      <div class="box2">
+        <img src="flex2.jpg" style="width: 50% height: ;" />
+      </div>
+    </div>
+
+    <script>
+      const burGer = document.querySelector(".menu");
+      const menGer = document.querySelector(".menu-nav");
+
+      burGer.addEventListener("click", () => {
+        menGer.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>
